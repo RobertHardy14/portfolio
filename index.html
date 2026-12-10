@@ -38,11 +38,20 @@
           <p class="section-marker"><span>01</span><span class="marker-slash">/</span><span data-i18n="workLabel">MY WORK</span></p>
           <div class="section-heading-row">
             <h2 id="work-title" data-i18n="workTitle">Selected work.</h2>
-            <p class="section-summary" data-i18n="workIntro">Three projects in end-to-end automation, AI-assisted test generation, and agent evaluation.</p>
+            <p class="section-summary" data-i18n="workIntro">Four projects in end-to-end automation, AI-assisted tooling, agent evaluation, and a personal job-search pipeline.</p>
           </div>
         </div>
 
         <div class="project-list">
+          <article class="project-row">
+            <div class="project-marker"><span class="project-number" aria-hidden="true"></span><span class="project-kind kind-tool" data-i18n="jobTrackerKind">PERSONAL TOOL</span></div>
+            <div class="project-details">
+              <div class="project-heading"><h3 data-i18n="jobTrackerTitle">Job Tracker</h3><a class="project-arrow" href="https://github.com/RobertHardy14/job-tracker" target="_blank" rel="noopener noreferrer" aria-label="Open Job Tracker repository">↗</a></div>
+              <p data-i18n="jobTrackerDescription">I needed a reliable view of my job search without losing recruiter replies in Junk or drowning in alert digests. I built a local-only Outlook.com tracker—working with Devin as a coding partner—that reads Inbox and Junk via Microsoft Graph (Mail.Read), filters noise with keyword rules, then uses Gemini or Codex to classify the rest in English or Spanish into a timeline: applied → interview → offer/rejected, with a Review queue when the model is unsure.</p>
+              <div class="project-footer"><div class="project-tags"><span>TypeScript</span><span>Microsoft Graph</span><span>Gemini/Codex</span><span>SQLite</span></div><span class="project-context" data-i18n="jobTrackerNote">LOCAL-ONLY · OUTLOOK.COM</span></div>
+            </div>
+          </article>
+
           <article class="project-row">
             <div class="project-marker"><span class="project-number" aria-hidden="true"></span><span class="project-kind kind-ai" data-i18n="agentLabKind">AGENTIC TESTING</span></div>
             <div class="project-details">
@@ -82,6 +91,15 @@
         </div>
 
         <div class="evidence-grid">
+          <article class="evidence-card evidence-card-featured">
+            <p class="evidence-project" data-i18n="evidenceJobTrackerProject">JOB TRACKER</p>
+            <p class="evidence-kind" data-i18n="evidenceJobTrackerKind">LOCAL MAIL PIPELINE</p>
+            <h3 data-i18n="evidenceJobTrackerTitle">From mailbox noise to a tracked pipeline</h3>
+            <p class="evidence-description" data-i18n="evidenceJobTrackerDescription">Job mail mixed with digests and Junk made application status hard to trust. The app keeps applications and a timeline on disk, on this machine only—there is no hosted demo, and UI screenshots are not on the portfolio yet.</p>
+            <div class="evidence-proof"><strong data-i18n="evidenceJobTrackerProofLabel">How I built it</strong><p data-i18n="evidenceJobTrackerProof">Keyword prefilter → AI screen/extract → merge by conversation, company, and role. Tokens stay encrypted with Windows DPAPI; the server binds only to <strong>127.0.0.1</strong>. I paired with Devin on the implementation; the GitHub repo is public even though the app itself stays local.</p></div>
+            <a class="evidence-link" href="https://github.com/RobertHardy14/job-tracker#job-tracker" target="_blank" rel="noopener noreferrer" data-i18n="evidenceJobTrackerLink">Read the setup and pipeline</a>
+          </article>
+
           <article class="evidence-card evidence-card-featured">
             <p class="evidence-project">PLAYWRIGHT AGENT LAB</p>
             <p class="evidence-kind" data-i18n="evidenceAgentLabKind">RECORDED TEST RUNS</p>

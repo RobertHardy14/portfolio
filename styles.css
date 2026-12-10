@@ -60,6 +60,7 @@ h1, h2, h3, p { margin-top: 0; }
 .project-kind { font-size: 9px; letter-spacing: .08em; }
 .kind-ai { color: #baa5ee; }
 .kind-e2e { color: var(--cyan); }
+.kind-tool { color: var(--lime); }
 .project-details { min-width: 0; }
 .project-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .project-heading h3 { margin: 0; color: #e5ebed; font-size: clamp(20px, 2.5vw, 27px); font-weight: 500; line-height: 1.25; letter-spacing: -.045em; transition: color .2s ease; }
