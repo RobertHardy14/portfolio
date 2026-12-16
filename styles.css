@@ -46,6 +46,132 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-location { position: absolute; bottom: 26px; left: 0; display: flex; align-items: center; gap: 9px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
 .location-rule { width: 20px; height: 1px; background: var(--line-strong); }
 
+/* OPEN TO WORK — home (between hero and Selected work) */
+.open-to-work {
+  margin-top: -28px;
+  margin-bottom: 24px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--lime);
+  background: linear-gradient(135deg, rgba(194, 236, 120, 0.06), rgba(89, 211, 223, 0.05));
+  box-shadow: inset 0 0 0 1px rgba(89, 211, 223, 0.08);
+}
+.open-to-work-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.open-to-work-list { margin: 0; }
+.open-to-work-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 130px) 1fr;
+  gap: 8px 18px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.open-to-work-row:first-of-type { border-top: 0; padding-top: 0; }
+.open-to-work-row dt {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.open-to-work-row dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* MOCK CTA options A–D — temporary for review; not final */
+.open-to-work-mocks {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+.open-to-work-mocks-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.open-to-work-mock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.open-to-work-mock-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: rgba(17, 23, 29, 0.55);
+}
+.open-to-work-mock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--cyan);
+  border-radius: 3px;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.open-to-work-mock-dest {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+.otw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.otw-btn:hover { border-color: var(--lime); color: var(--lime); }
+.otw-btn-outline { border-color: var(--line-strong); }
+.otw-btn-solid {
+  border-color: var(--cyan);
+  background: rgba(89, 211, 223, 0.12);
+  color: var(--cyan);
+}
+.otw-btn-solid:hover { border-color: var(--lime); color: var(--lime); background: rgba(194, 236, 120, 0.1); }
+.otw-btn-lime {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #111;
+  font-weight: 600;
+}
+.otw-btn-lime:hover { background: #e2ffab; color: #111; border-color: #e2ffab; }
+.otw-btn-pair { display: flex; flex-wrap: wrap; gap: 8px; }
+
 .section { padding-top: 112px; padding-bottom: 112px; }
 .section-marker { display: flex; align-items: center; gap: 11px; margin: 0 0 19px; color: #89949e; }
 .section-marker > span:first-child { color: var(--lime); }
@@ -131,6 +257,9 @@ h1, h2, h3, p { margin-top: 0; }
   .shell { width: calc(100% - 42px); }
   .hero { min-height: max(650px, 100svh); }
   .hero h1 { font-size: clamp(50px, 10.8vw, 82px); }
+  .open-to-work { margin-top: -12px; padding: 18px 16px 16px; }
+  .open-to-work-row { grid-template-columns: 1fr; gap: 4px; }
+  .open-to-work-mock-grid { grid-template-columns: 1fr; }
   .section { padding-top: 84px; padding-bottom: 84px; }
   .section-heading-row { grid-template-columns: 1fr; gap: 15px; }
   .section-summary { max-width: 460px; }
