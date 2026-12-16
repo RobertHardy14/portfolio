@@ -287,7 +287,9 @@ h1, h2, h3, p { margin-top: 0; }
 }
 a.contact-row:hover,
 a.contact-row:hover .contact-row-label,
-a.contact-row:hover .contact-icon { color: var(--lime); }
+a.contact-row:hover .contact-icon,
+.contact-row-email:hover .contact-row-label,
+.contact-row-email:hover .contact-icon { color: var(--lime); }
 .contact-icon {
   display: grid;
   place-items: center;
@@ -316,6 +318,7 @@ a.contact-row:hover .contact-icon { color: var(--lime); }
   color: var(--text);
   cursor: pointer;
 }
+.contact-row-email:hover .contact-email-link,
 .contact-email-link:hover,
 .contact-email-link:focus-visible {
   color: var(--text);
