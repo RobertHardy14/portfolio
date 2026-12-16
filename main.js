@@ -19,7 +19,11 @@ const translations = {
     openToWorkFocusLabel: 'Focus',
     openToWorkFocus: 'Teams building AI-powered products — LLM evaluation, agent testing, and Playwright/TypeScript end-to-end automation.',
     openToWorkViewResume: 'View resume',
-    openToWorkDownloadPdf: 'Download PDF',
+    openToWorkEmailMe: 'Email me',
+    copyEmail: 'Copy',
+    copiedEmail: 'Copied',
+    copyEmailAria: 'Copy email address',
+    contactNav: 'Contact',
     resumeNav: 'Resume',
     workLabel: 'MY WORK',
     workTitle: 'Selected work.',
@@ -83,10 +87,14 @@ const translations = {
     skillAiTitle: 'AI product quality',
     skillAiText: 'LLM evaluations · Hallucination checks · Prompt-injection testing · Output reliability',
     contactLabel: "LET'S TALK",
-    contactTitle: "Let's compare notes.",
+    // TEMP provisional title A — Roberto picks among A/B/C
+    contactTitle: "Hiring for QA or AI quality? Let's talk.",
+    contactTitleB: "Let's work together.",
+    contactTitleC: "Open to new roles. Let's talk.",
     contactDescription: "Have a QA challenge, an automation idea or an AI feature to evaluate? I'd be glad to talk.",
     emailLabel: 'Email',
     linkedinLabel: 'Connect professionally',
+    xLabel: 'Follow updates',
     githubLabel: 'Browse the repositories',
     footerText: 'Built in Monterrey, Mexico.'
   },
@@ -110,7 +118,11 @@ const translations = {
     openToWorkFocusLabel: 'Enfoque',
     openToWorkFocus: 'Equipos que construyen productos con IA — evaluación de LLM, pruebas de agentes y automatización end-to-end con Playwright/TypeScript.',
     openToWorkViewResume: 'Ver resume',
-    openToWorkDownloadPdf: 'Descargar PDF',
+    openToWorkEmailMe: 'Escríbeme',
+    copyEmail: 'Copiar',
+    copiedEmail: 'Copiado',
+    copyEmailAria: 'Copiar dirección de correo',
+    contactNav: 'Contacto',
     resumeNav: 'Resume',
     workLabel: 'MIS PROYECTOS',
     workTitle: 'Trabajo seleccionado.',
@@ -174,10 +186,14 @@ const translations = {
     skillAiTitle: 'Calidad de productos con IA',
     skillAiText: 'Evaluaciones de LLM · Revisión de alucinaciones · Pruebas de prompt injection · Confiabilidad de respuestas',
     contactLabel: 'CONVERSEMOS',
-    contactTitle: 'Comparemos ideas.',
+    // TEMP título provisional A — Roberto elige entre A/B/C
+    contactTitle: '¿Contratas QA o calidad de IA? Hablemos.',
+    contactTitleB: 'Trabajemos juntos.',
+    contactTitleC: 'Abierto a nuevos roles. Hablemos.',
     contactDescription: '¿Tienes un reto de QA, una idea de automatización o una función de IA por evaluar? Me dará gusto conversar.',
     emailLabel: 'Correo',
     linkedinLabel: 'Conectemos profesionalmente',
+    xLabel: 'Sígueme en X',
     githubLabel: 'Explora mis repositorios',
     footerText: 'Hecho en Monterrey, México.'
   }
@@ -198,15 +214,60 @@ function setLanguage(language, persist) {
       element.innerHTML = messages[key];
     }
   });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(function (element) {
+    const key = element.getAttribute('data-i18n-aria-label');
+    if (Object.prototype.hasOwnProperty.call(messages, key)) {
+      element.setAttribute('aria-label', messages[key]);
+    }
+  });
   languageButton.textContent = selected.toUpperCase();
-  languageButton.setAttribute('aria-label', messages.toggleLabel);
+  languageButton.setAttribute(
+    'aria-label',
+    selected.toUpperCase() + ' — ' + messages.toggleLabel
+  );
   languageButton.setAttribute('aria-pressed', String(selected === 'es'));
   if (persist) {
     try { window.localStorage.setItem('rm-portfolio-language', selected); } catch (error) { /* Preference storage is optional. */ }
   }
 }
 
+function resetCopyButtons() {
+  document.querySelectorAll('.copy-email-btn').forEach(function (button) {
+    button.classList.remove('is-copied');
+    const label = button.querySelector('.copy-email-label');
+    const done = button.querySelector('.copy-email-done');
+    if (label) label.hidden = false;
+    if (done) done.hidden = true;
+  });
+}
+
+document.querySelectorAll('.copy-email-btn').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const email = button.getAttribute('data-copy-email') || 'rob.moreno@hotmail.com';
+    const label = button.querySelector('.copy-email-label');
+    const done = button.querySelector('.copy-email-done');
+    const showCopied = function () {
+      button.classList.add('is-copied');
+      if (label) label.hidden = true;
+      if (done) done.hidden = false;
+      window.setTimeout(function () {
+        button.classList.remove('is-copied');
+        if (label) label.hidden = false;
+        if (done) done.hidden = true;
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(showCopied).catch(function () {
+        showCopied();
+      });
+    } else {
+      showCopied();
+    }
+  });
+});
+
 languageButton.addEventListener('click', function () {
+  resetCopyButtons();
   setLanguage(document.documentElement.lang === 'en' ? 'es' : 'en', true);
 });
 
