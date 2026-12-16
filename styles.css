@@ -179,22 +179,6 @@ h1, h2, h3, p { margin-top: 0; }
   color: var(--cyan);
   background: transparent;
 }
-.otw-email-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-top: 12px;
-}
-.otw-email-address {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .02em;
-  word-break: break-all;
-  transition: color .2s ease;
-}
-.otw-email-address:hover { color: var(--lime); }
 .copy-email-btn {
   display: inline-flex;
   align-items: center;
@@ -370,7 +354,6 @@ h1, h2, h3, p { margin-top: 0; }
   .open-to-work-row { grid-template-columns: 1fr; gap: 4px; }
   .open-to-work-actions { flex-direction: column; }
   .open-to-work-actions .otw-btn { width: 100%; }
-  .otw-email-row { flex-direction: column; align-items: flex-start; }
   .section { padding-top: 84px; padding-bottom: 84px; }
   .section-heading-row { grid-template-columns: 1fr; gap: 15px; }
   .section-summary { max-width: 460px; }
