@@ -20,9 +20,6 @@ const translations = {
     openToWorkFocus: 'Teams building AI-powered products — LLM evaluation, agent testing, and Playwright/TypeScript end-to-end automation.',
     openToWorkViewResume: 'View resume',
     openToWorkEmailMe: 'Email me',
-    copyEmail: 'Copy',
-    copiedEmail: 'Copied',
-    copyEmailAria: 'Copy email address',
     resumeNav: 'Resume',
     workLabel: 'MY WORK',
     workTitle: 'Selected work.',
@@ -115,9 +112,6 @@ const translations = {
     openToWorkFocus: 'Equipos que construyen productos con IA — evaluación de LLM, pruebas de agentes y automatización end-to-end con Playwright/TypeScript.',
     openToWorkViewResume: 'Ver resume',
     openToWorkEmailMe: 'Escríbeme',
-    copyEmail: 'Copiar',
-    copiedEmail: 'Copiado',
-    copyEmailAria: 'Copiar dirección de correo',
     resumeNav: 'Resume',
     workLabel: 'MIS PROYECTOS',
     workTitle: 'Trabajo seleccionado.',
@@ -223,43 +217,7 @@ function setLanguage(language, persist) {
   }
 }
 
-function resetCopyButtons() {
-  document.querySelectorAll('.copy-email-btn').forEach(function (button) {
-    button.classList.remove('is-copied');
-    const label = button.querySelector('.copy-email-label');
-    const done = button.querySelector('.copy-email-done');
-    if (label) label.hidden = false;
-    if (done) done.hidden = true;
-  });
-}
-
-document.querySelectorAll('.copy-email-btn').forEach(function (button) {
-  button.addEventListener('click', function () {
-    const email = button.getAttribute('data-copy-email') || 'rob.moreno@hotmail.com';
-    const label = button.querySelector('.copy-email-label');
-    const done = button.querySelector('.copy-email-done');
-    const showCopied = function () {
-      button.classList.add('is-copied');
-      if (label) label.hidden = true;
-      if (done) done.hidden = false;
-      window.setTimeout(function () {
-        button.classList.remove('is-copied');
-        if (label) label.hidden = false;
-        if (done) done.hidden = true;
-      }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(showCopied).catch(function () {
-        showCopied();
-      });
-    } else {
-      showCopied();
-    }
-  });
-});
-
 languageButton.addEventListener('click', function () {
-  resetCopyButtons();
   setLanguage(document.documentElement.lang === 'en' ? 'es' : 'en', true);
 });
 

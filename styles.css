@@ -179,28 +179,6 @@ h1, h2, h3, p { margin-top: 0; }
   color: var(--cyan);
   background: transparent;
 }
-.copy-email-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 4px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  transition: border-color .2s ease, color .2s ease, background .2s ease;
-}
-.copy-email-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-.copy-email-btn.is-copied {
-  border-color: rgba(194, 236, 120, 0.5);
-  color: var(--lime);
-  background: rgba(194, 236, 120, 0.08);
-}
 .otw-social {
   display: flex;
   align-items: center;
@@ -307,9 +285,9 @@ h1, h2, h3, p { margin-top: 0; }
   color: var(--text);
   transition: color .2s ease;
 }
-.contact-row:hover,
-.contact-row:hover .contact-row-label,
-.contact-row:hover .contact-icon { color: var(--lime); }
+a.contact-row:hover,
+a.contact-row:hover .contact-row-label,
+a.contact-row:hover .contact-icon { color: var(--lime); }
 .contact-icon {
   display: grid;
   place-items: center;
@@ -334,9 +312,14 @@ h1, h2, h3, p { margin-top: 0; }
   font-size: 15px;
   line-height: 1.4;
 }
-.contact-row-value a { color: inherit; transition: color .2s ease; }
-.contact-row-value a:hover { color: var(--lime); }
-.contact-copy-btn { flex: 0 0 auto; }
+.contact-email-link {
+  color: var(--text);
+  cursor: pointer;
+}
+.contact-email-link:hover,
+.contact-email-link:focus-visible {
+  color: var(--text);
+}
 .contact-row-arrow { color: var(--cyan); font-size: 14px; }
 .site-footer { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #8b97a1; font-family: var(--mono); font-size: 8px; }
 .footer-name { color: #b7c1c8; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: -.04em; }
