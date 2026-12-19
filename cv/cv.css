@@ -40,6 +40,10 @@
   gap: 10px;
 }
 
+.cv-actions .otw-btn {
+  cursor: pointer;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -391,6 +395,7 @@
     width: 100%;
   }
 
+  .cv-actions .otw-btn,
   .cv-actions .button {
     flex: 1 1 auto;
   }
@@ -420,6 +425,7 @@
     flex-direction: column;
   }
 
+  .cv-actions .otw-btn,
   .cv-actions .button {
     width: 100%;
   }
