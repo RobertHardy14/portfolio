@@ -266,8 +266,8 @@ h1, h2, h3, p { margin-top: 0; }
 .skill-list { margin-top: 42px; border-top: 1px solid var(--line-strong); }
 .skill-row { display: grid; grid-template-columns: 56px 1fr; gap: 17px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .skill-index { padding-top: 3px; color: var(--cyan); font-family: var(--mono); font-size: 10px; }
-.skill-row h3 { margin: 0 0 6px; color: #dce3e6; font-size: 15px; font-weight: 500; }
-.skill-row p { margin: 0; color: #89959e; font-size: 11px; line-height: 1.7; }
+.skill-row h3 { margin: 0 0 8px; color: #dce3e6; font-size: 15px; font-weight: 500; line-height: 1.4; }
+.skill-row p { margin: 0; max-width: 46rem; color: #89959e; font-size: 14px; line-height: 1.7; }
 
 .contact-section { border-top: 1px solid var(--line); background: #0f1419; }
 .contact-layout { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 70px; padding-top: 95px; padding-bottom: 96px; }
